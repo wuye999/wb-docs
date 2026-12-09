@@ -35,5 +35,5 @@ python run.py listing import-publish --file exports/shops_products.xlsx --shops 
 
 ## 延伸参考（SSOT）
 
-- 决策规则、命令选型与汇报口径：[AI 日常操作指南](docs/AI_GUIDE.md)
-- 按模块 CLI 流程与业务口径：[CLI 命令用法](docs/USAGE.md) · 完整参数：[命令参考](docs/CLI.md)
+- 决策规则、命令选型与汇报口径：[AI 日常操作指南](/docs/AI_GUIDE.md)
+- 按模块 CLI 流程与业务口径：[CLI 命令用法](/docs/USAGE.md) · 完整参数：[命令参考](/docs/CLI.md)
