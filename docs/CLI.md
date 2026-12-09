@@ -601,6 +601,8 @@ WB Open API：按相同完整 VC 将源店商品内容同步到其他店
 
 实现入口 `sellerops.features.orders.matching:run`
 
+- `--shops` 限定店铺 ID 逗号分隔（默认全部已配马帮店铺）
+- `--mabang-account` 限定马帮账号键逗号分隔（默认全部马帮账号）
 - `--days` 新增待处理订单日期范围：0=不限日期（默认）；正数=最近 N 天
 - `--page-size` 订单列表每页条数
 - `--apply` 真正更换错误匹配（默认 dry-run 只出报表）
@@ -612,6 +614,8 @@ WB Open API：按相同完整 VC 将源店商品内容同步到其他店
 实现入口 `sellerops.features.orders.forecast:run_forecast`
 
 - 最多选一项 --check / --resume-forecast
+- `--shops` 限定店铺 ID 逗号分隔（默认全部已配马帮店铺）
+- `--mabang-account` 限定马帮账号键逗号分隔（默认全部马帮账号）
 - `--days` 新增待处理订单日期范围：0=不限日期（默认）；正数=最近 N 天
 - `--page-size` 订单列表每页条数
 - `--apply` 提交预报、等待批次全部成功后设置交运，或执行指定回执的续办
@@ -628,6 +632,8 @@ WB Open API：按相同完整 VC 将源店商品内容同步到其他店
 
 实现入口 `sellerops.features.orders.feishu_register:run`
 
+- `--shops` 限定店铺 ID 逗号分隔（默认全部已配马帮店铺）
+- `--mabang-account` 限定马帮账号键逗号分隔（默认全部马帮账号）
 - `--url` 飞书多维表格地址（可选，默认读配置 feishu.base_url）
 - `--table` 表格名（默认 订单登记）
 - `--scope` latest=最近500条全状态去重只登新增（默认）；pending=待处理订单；all=全部状态订单（补录历史，配合 --date 或 --begin/--end）（latest / pending / all）
@@ -656,6 +662,8 @@ WB Open API：按相同完整 VC 将源店商品内容同步到其他店
 
 实现入口 `sellerops.features.orders.mabang_stock:run`
 
+- `--shops` 限定店铺 ID 逗号分隔（仅 dry-run 预览定位账号，禁止局部清空共享表）
+- `--mabang-account` 限定马帮账号键逗号分隔（默认全部；局部筛选仅允许预览）
 - `--url` 飞书多维表格地址（可选，默认读配置 feishu.base_url）
 - `--table` 目标表名（默认 马帮库存登记表）
 - `--apply` 真正全量重建（默认 dry-run 预览）
@@ -692,6 +700,7 @@ WB 中国区 FBS 发货群供货：按店铺和中文名建供货、转配送并
 实现入口 `sellerops.features.orders.mabang_void_wb:run`
 
 - `--shops` 限定 WB 店铺 ID，逗号分隔（默认全部）
+- `--mabang-account` 限定马帮账号键逗号分隔（默认按店铺自动路由）
 - `--supply-id` 限定供货号（省略时扫描范围内已受理配送的供货）
 - `--apply` 提交通过校验的订单（默认只预览）
 
@@ -701,6 +710,8 @@ WB 中国区 FBS 发货群供货：按店铺和中文名建供货、转配送并
 
 实现入口 `sellerops.features.orders.mabang_process:run`
 
+- `--shops` 限定店铺 ID 逗号分隔（默认全部已配马帮店铺）
+- `--mabang-account` 限定马帮账号键逗号分隔（默认全部马帮账号）
 - `--days` 配置店铺的全部新增待处理订单，0=不限日期（默认）；正数=最近 N 天
 - `--page-size` 订单列表分页大小（默认 100）
 - `--upload-timeout` 轮询等待新批次上传结束的最长秒数（默认读配置 mabang.upload_timeout_seconds，缺省 900）
@@ -1037,6 +1048,7 @@ AI 售后客服：买家聊天实时监听（front=前台AI展示/手动，back=
 
 - 最多选一项 --resume / --keep-open
 - `platform` （setup / bcs / mabang / wb）
+- `--account` 平台账号键（单账号时可省略，多账号时必填）
 - `--resume` 仅检查专用浏览器中已保存的登录态
 - `--keep-open` 等待网页登录成功后，在同一个窗口完成连接
 - `--bind` 仅 WB，确认一组新店对应关系，可重复指定

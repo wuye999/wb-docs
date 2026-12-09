@@ -168,6 +168,8 @@ python run.py order match
 python run.py order forecast --check
 python run.py order forecast --resume-forecast "F20261201-001"
 python run.py order process
+python run.py order process --shops 1001,1002
+python run.py order process --mabang-account main
 python run.py order process --resume-forecast "F20261201-001" --apply
 python run.py order register --scope all --date 2026-10-01
 python run.py order deduplicate --limit 20
@@ -175,9 +177,9 @@ python run.py order stock-register
 python run.py order stock-days
 ```
 
-- **发货分流与默认范围**：按价格表「发货方式」分流（`马帮发货` 须填「马帮库存SKU」，`WB发货` 走发货群，`不处理` 跳过；缺失或无效报 `NO_SKU`）。`order process` / `match` / `forecast` 默认 `--days 0`（不限日期），仅处理已配置店铺的全部新增待处理订单；分页异常直接中止。`order process` 顺序执行「匹配 → 预报上传与轮询 → 交运 →（已启用飞书登记时）增量登记」，缺飞书时自动跳过登记。
-- **预报断点续办**：预报建批与上传会自动保存断点状态并输出回执 ID。中断后严禁重跑建批，先用 `--resume-forecast <回执ID>` 预览实时状态，确认后加 `--apply` 续办（仅补传未发上传的批次、轮询处理中批次，全部成功且 `failNum=0` 才交运；`order process --resume-forecast` 自动跳过重复换 SKU 并衔接飞书登记）。重新预检时自动按马帮实时列表核销已完结/未生效旧回执。
-- **飞书辅助命令**：`order register --apply` 全量分页去重后增量登记；`order deduplicate` 清理已有重复；`order stock-register --apply` 清空重建库存表；`order stock-days` 默认补今日，显式 `--begin`/`--date` 进入会删早于起始日旧列的区间模式。
+- **发货分流与默认范围**：按价格表「发货方式」分流（`马帮发货` 须填「马帮库存SKU」，`WB发货` 走发货群，`不处理` 跳过；缺失或无效报 `NO_SKU`）。`order process` / `match` / `forecast` / `register` / `mabang-void-wb` 默认 `--days 0`（不限日期）且**默认覆盖全部已配置马帮账号与店铺**，也可用 `--shops` 与 `--mabang-account`（逗号分隔，同时指定取交集）收窄范围；分页异常直接中止。`order process` 按账号顺序执行「匹配 → 预报上传与轮询 → 交运」，完成后汇总写入共享飞书表（缺飞书时自动跳过登记）。
+- **预报断点续办**：预报建批与上传按马帮账号独立保存断点状态（`state/mabang-forecast.<账号>.json`）并输出回执 ID。中断后严禁重跑建批，先用 `--resume-forecast <回执ID>` 预览实时状态，确认后加 `--apply` 续办（自动定位所属账号并校验范围；仅补传未发上传的批次、轮询处理中批次，全部成功且 `failNum=0` 才交运；`order process --resume-forecast` 自动跳过重复换 SKU 并衔接飞书登记）。重新预检时自动按马帮实时列表核销已完结/未生效旧回执。
+- **飞书辅助命令**：`order register --apply` 全量分页去重后增量登记；`order deduplicate` 清理已有重复；`order stock-register --apply` 须拉齐全部马帮账号且无跨账号同名 SKU 冲突后才清空重建共享库存表（局部 `--shops` / `--mabang-account` 仅支持 dry-run 预览）；`order stock-days` 默认补今日，显式 `--begin`/`--date` 进入会删早于起始日旧列的区间模式。
 
 ### WB 发货群供货与 PDF
 
