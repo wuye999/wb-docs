@@ -1,0 +1,11 @@
+- [首页](README.md)
+- 用户使用手册
+  - [手册总览](user-guide/README.md)
+  - [01 快速上手](user-guide/01-快速上手.md)
+  - [02 日常功能速查](user-guide/02-日常功能速查.md)
+  - [03 常见问题与安全红线](user-guide/03-常见问题与安全红线.md)
+- AI 与 CLI 参考
+  - [AI 首屏红线（AGENTS）](AGENTS.md)
+  - [AI 日常操作指南](docs/AI_GUIDE.md)
+  - [CLI 命令用法](docs/USAGE.md)
+  - [CLI 完整参数参考](docs/CLI.md)
