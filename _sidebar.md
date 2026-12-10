@@ -4,7 +4,7 @@
   - [01 快速上手（5 步跑通日常运营）](user-guide/01-快速上手.md)
   - [02 日常功能速查（直接复制话术就能用）](user-guide/02-日常功能速查.md)
   - [03 常见问题与安全红线](user-guide/03-常见问题与安全红线.md)
-  - [同步商品数据](user-guide/04-使用示例截图.md)
+  - [04 使用示例截图](user-guide/04-使用示例截图.md)
 - AI 与 CLI 参考
   - [AI 首屏红线（AGENTS）](AGENTS.md)
   - [AI 日常操作指南](docs/AI_GUIDE.md)
