@@ -19,7 +19,7 @@
 
 ## 首次体检、同步与归属流程
 
-首次接手运行 `sellerops doctor`（或 `python run.py doctor`）。仅用户要求核对平台会话时加 `--check-online`；需强制刷新仓库更新缓存时加 `--check-updates`。即使退出码为 0，也核对各分项结果，依据 `data.repository_update` 与 `data.snapshot_freshness` 转述温和提醒，由用户决定是否更新；若体检提示环境未初始化或配置/凭证缺失，直接停止并提示运营联系工具负责人协助处理。
+首次接手运行 `sellerops doctor`（或 `python run.py doctor`）。仅用户要求核对平台会话时加 `--check-online`；需强制刷新仓库更新缓存时加 `--check-updates`。即使退出码为 0，也核对各分项结果，依据 `data.repository_update` 与 `data.snapshot_freshness` 转述温和提醒，由用户决定是否更新（用户要求更新时可在项目目录运行 `git pull --ff-only` 自行更新，若更新报错、冲突或更新后异常则停止并联系工具负责人）；若体检提示环境未初始化或配置/凭证缺失，直接停止并提示运营联系工具负责人协助处理。
 
 - **按需同步**：仅用户明确要求更新快照时单独运行 `sync`。默认 BCS 先同步再读缓存；已在 BCS 后台同步完可加 `--no-sync`；直读 WB 中国区官方接口用 `--source wb-openapi`。三者成功保存均刷新确认时间并自动核销本店历史写锁；仅被动降级缓存（`bcs_cache_fallback`）或失败保留原确认时间和旧写锁。完整清单缺少本地活跃店时，根据 `missing_shops` 请运营确认后再 `shop archive`。
 - **前缀自动归属与工作台**：`sync` 按现行价格表唯一 4 位 ASCII 字母前缀自动归属本次在架且无禁上架限制的待认领 VC（来源 `prefix`），按 `data.fetched[].prefix_mapped` 与 `data.prefix_mapping` 汇报。首次保存快照后主动引导打开 `map workbench` 看图认领；人工确认结果用 `map batch-set --file`（默认预检，确认加 `--apply`）或 `catalog rename` 写入，严禁直接修改 SQLite `vc_map`。
