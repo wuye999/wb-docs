@@ -1,12 +1,21 @@
 - [首页](README.md)
 - 用户使用手册
   - [手册总览](user-guide/README.md)
-  - [01 快速上手（5 步跑通日常运营）](user-guide/01-快速上手.md)
-  - [02 日常功能速查（直接复制话术就能用）](user-guide/02-日常功能速查.md)
+  - [01 快速上手](user-guide/01-快速上手.md)
+  - [02 日常功能速查](user-guide/02-日常功能速查.md)
   - [03 常见问题与安全红线](user-guide/03-常见问题与安全红线.md)
   - [04 部分使用示例截图](user-guide/04-部分使用示例截图.md)
-- AI 与 CLI 参考
-  - [AI 首屏红线（AGENTS）](AGENTS.md)
+- AI 与命令行参考
+  - [WorkBuddy 操作规范](AGENTS.md)
+  - [AI 与命令行导航](docs/README.md)
   - [AI 日常操作指南](docs/AI_GUIDE.md)
-  - [CLI 命令用法](docs/USAGE.md)
+  - [命令使用总览](docs/USAGE.md)
   - [命令参考](docs/CLI.md)
+- 业务流程
+  - [商品与归属](docs/workflows/01-商品与归属.md)
+  - [价格与库存](docs/workflows/02-价格与库存.md)
+  - [上架与铺货](docs/workflows/03-上架与铺货.md)
+  - [订单与履约](docs/workflows/04-订单与履约.md)
+  - [报表与统计口径](docs/workflows/05-报表与统计口径.md)
+  - [促销与付费推广](docs/workflows/06-促销与付费推广.md)
+  - [客服与系统任务](docs/workflows/07-客服与系统任务.md)

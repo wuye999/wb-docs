@@ -1,4 +1,6 @@
-# WorkBuddy 操作指南
+# WorkBuddy 操作规范
+
+## 执行前后必须核对的事项
 
 1. **首步体检与解释器**：若项目根目录存在 `.venv\Scripts\python.exe`，优先使用 `.\.venv\Scripts\python.exe run.py <命令>`（或 `.\.venv\Scripts\sellerops.exe`）运行 CLI 与 `_scratch/` 临时脚本，不调用外部全局 `python`（无 `.venv` 时再用 `sellerops` 或 `python run.py`）。首次接手先运行体检（`doctor`），平时仅本机体检，用户要求核对会话时才加 `--check-online`。连接或恢复会话用用户明确要求的 `login`；WB 遇 401/403 立即停止该店。
 2. **统一 JSON 回执与本地只读**：所有 CLI 默认在 `stdout` 输出单条 UTF-8 JSON（过程日志走 `stderr`，不传 `--json`），按回执路径打开报表与日志。只读查询优先用内置 CLI（如 `shop list`、`catalog product-summary`）；未覆盖的合理分析可只读本地数据，按需过滤归档店、回收站和非货盘，区分本店默认业务仓库存、原价和折后价。
@@ -8,7 +10,7 @@
 6. **数据边界与清理**：凭证、数据库与运行资料留在各自的 `data/`，临时脚本放 `_scratch/`；密码只报「已填/未填」，不报位数。日常运营将项目源码与配置视为只读。清理先跑 `task clean` 预览（默认保留 20 天，保护 `exports/workbench/` 与 `_scratch/README.md`），确认后加 `--apply`。
 7. **异常硬性停手红线**：遇到未初始化环境、缺少配置/凭证字段、仓库匹配失败、持续 401/403 或未知运行异常时，严禁 AI 自行修改 `credentials.json`、改动源码或尝试绕过；必须立即停止操作，输出最小脱敏诊断信息，提示运营截图联系工具负责人处理。
 
-## 核心通道与选型红线
+## 按业务选择入口
 
 - **日常上架统一走 BCS 建卡通道**：CLI 用 `listing create-cards`、`listing replicate` 或 `listing import-publish`，不要主动选用 `listing publish` 或 `listing publish-openapi`。自定义脚本批量上架统一传入 `sellerops.features.publishing.card_publish.publish_cards_simple`（默认预览，确认后 `apply=True`）。
 - **多店并发调折扣**：`product discount` 同目标折扣与阈值覆盖多店时，用逗号合并传入 `--shops` 一次执行（默认走 WB 官方接口跨店并行，默认 1,000 张/批）。`SellerOps_Morning` 与 `SellerOps_Check11/15/19` 的折扣步骤仅输出预检；变更计划任务才运行 `task schedule`。
@@ -16,24 +18,8 @@
 - **WB 付费推广与充值红线**：导出多店推广数据用 `report adverts`；生成全周期决策工作簿（上推广/调价/退出，纯只读含预检建议）用 `report advert-plan`；推广写操作用 `marketing advert-*` 或 `sellerops.features.marketing.advert_ops`。充值与带预算建活动默认走 `--deposit-channel web`（优先扣推广积分，支持 CNY 100 元与统一账户）；**若 `warnings` 提示需动用统一账户/结算/推广账户现金，必须先向运营明示扣款金额、来源与余额，获准后再加 `--allow-cash` / `allow_cash=True` 提交**。
 - **新增订单分流**：「马帮发货」用 `order process`（预报中断按回执号 `--resume-forecast` 续办）；「WB发货」用 `order group-ship`；配送受理后用 `order mabang-void-wb` 预览清理马帮滞留单（需飞书登记时先完成登记再作废）。
 
-## 常用查询与导出示例
+## 按需查阅
 
-```powershell
-python run.py doctor
-python run.py shop list
-python run.py report products
-python run.py report products --extra-bcs-stdin --extra-mapping exports/extra_mapping.xlsx
-python run.py report adverts --days 7
-python run.py report advert-plan
-python run.py map workbench
-python run.py map candidates --limit 20
-python run.py report mapping
-python run.py report mapping --shop-id 1001
-python run.py catalog export-products --all-shops
-python run.py listing import-publish --file exports/shops_products.xlsx --shops 1002 --prefix ABCD --limit 50
-```
-
-## 延伸参考（SSOT）
-
-- 决策规则、命令选型与汇报口径：[AI 日常操作指南](/docs/AI_GUIDE.md)
-- 按模块 CLI 流程与业务口径：[CLI 命令用法](/docs/USAGE.md) · 完整参数：[命令参考](/docs/CLI.md)
+- 判断范围、处理部分失败、解读回执，见 [AI 日常操作指南](/docs/AI_GUIDE.md)。
+- 选择业务流程、查看示例与统计口径，见 [命令使用总览](/docs/USAGE.md)。具体参数查 [命令参考](/docs/CLI.md)。
+- 给运营解释操作时，使用[用户手册](/user-guide/README.md)里的说法。
