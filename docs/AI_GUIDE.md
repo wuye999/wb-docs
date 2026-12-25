@@ -21,7 +21,8 @@
 
 | 体检或登录结果 | 如何处理 |
 | --- | --- |
-| `data.snapshot_freshness` 或 `data.repository_update` 提醒 | 说明资料时间或版本差异，由用户决定是否更新。代码更新用 `git pull --ff-only`，失败或冲突时停止 |
+| `data.snapshot_freshness` 提醒 | 说明商品快照时间差异，由用户决定是否运行 `sync` 更新 |
+| `data.repository_update` 提醒 | 运营发行包经 `run.py` 启动时会自动快进更新；若 `doctor` 仍返回 `update_available` 且无冲突/脏工作区提示，立即自行运行 `git pull --ff-only` 完成更新，无需先征询用户；如更新失败、冲突或提示脏工作区跳过，立即停手并提示联系工具负责人 |
 | 用户要求连接或恢复会话 | 使用 `login wb`、`login bcs` 或 `login mabang`。多账号用 `--account` 指定，各账号浏览器资料独立 |
 | WB 后台出现 401 或 403 | 立即停止该店。用户另行要求时才恢复会话。重新登录仍失败或官方令牌权限失效时，联系负责人 |
 | BCS 或马帮要求短信或滑块验证 | 停止并提示人工登录，已发出的写请求不能因续期而重放 |

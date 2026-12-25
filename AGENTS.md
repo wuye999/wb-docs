@@ -2,7 +2,7 @@
 
 ## 执行前后必须核对的事项
 
-1. **首步体检与解释器**：若项目根目录存在 `.venv\Scripts\python.exe`，优先使用 `.\.venv\Scripts\python.exe run.py <命令>`（或 `.\.venv\Scripts\sellerops.exe`）运行 CLI 与 `_scratch/` 临时脚本，不调用外部全局 `python`（无 `.venv` 时再用 `sellerops` 或 `python run.py`）。首次接手先运行体检（`doctor`），平时仅本机体检，用户要求核对会话时才加 `--check-online`。连接或恢复会话用用户明确要求的 `login`；WB 遇 401/403 立即停止该店。
+1. **首步体检、自动更新与解释器**：若项目根目录存在 `.venv\Scripts\python.exe`，优先使用 `.\.venv\Scripts\python.exe run.py <命令>`（或 `.\.venv\Scripts\sellerops.exe`）运行 CLI 与 `_scratch/` 临时脚本，不调用外部全局 `python`（无 `.venv` 时再用 `sellerops` 或 `python run.py`）。首次接手先运行体检（`doctor`），平时仅本机体检，用户要求核对会话时才加 `--check-online`。运营发行包经 `run.py` / `python -m sellerops` 运行时会在加载模块前按 10 分钟节流自动检查云端 `main` 更新，检测到更新且工作区干净时立刻执行 `git pull --ff-only`；若经 `sellerops.exe` 或 `doctor` 仍返回 `data.repository_update.status == "update_available"` 且未报冲突/脏工作区，AI 须**无需询问运营，立即自行在项目目录运行 `git pull --ff-only` 完成更新**（如更新失败、冲突或提示脏工作区跳过，立即停手并截图联系工具负责人）。连接或恢复会话用用户明确要求的 `login`；WB 遇 401/403 立即停止该店。
 2. **统一 JSON 回执与本地只读**：所有 CLI 默认在 `stdout` 输出单条 UTF-8 JSON（过程日志走 `stderr`，不传 `--json`），按回执路径打开报表与日志。只读查询优先用内置 CLI（如 `shop list`、`catalog product-summary`）；未覆盖的合理分析可只读本地数据，按需过滤归档店、回收站和非货盘，区分本店默认业务仓库存、原价和折后价。
 3. **默认预检 + `--apply` 提交**：改价、价格审核、折扣、库存、下架、上架、改码、推广调整与履约写操作均统一为「默认预检 + `--apply` 提交」（无计划单、无 `--yes`）。范围明确时直接预检并展示店铺、商品、规格、目标值与受阻项；运营确认一次后原命令加 `--apply` 提交。`--price` 设原价（吊牌价）；WB 折扣越大折后价越低，反之越高。
 4. **仓库红线与写操作结束**：WB 各店仅允许使用按本店 `shops[].warehouse_keyword` 唯一匹配并核实的本店默认业务仓 `id`（不得用 `warehouseId`），否则中止该店。马帮库存按对应马帮账号 `warehouse_keyword` 唯一启用仓或已核实 `warehouse_id`（两项均填须一致），严禁与 WB 仓库混用。下架须先确认全部规格清零受理。单次执行中超时或结果未知的写请求禁止自动重发，提交并记录后结束，不追加写后查询或同步；业务必需的上架标识等待与马帮预报轮询照原流程执行。

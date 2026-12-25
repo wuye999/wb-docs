@@ -18,7 +18,7 @@
 
 | 操作 | 影响范围 |
 | --- | --- |
-| 本机体检 | `doctor` 默认不验证平台会话，版本缓存到期时可能检查 GitHub。要求检查会话才加 `--check-online` |
+| 本机体检 | `doctor` 默认不验证平台会话，版本缓存（10 分钟）到期时检查远端 `main`；运营发行包经 `run.py` 检测到更新会自动快进拉取。要求检查会话才加 `--check-online` |
 | 本地查询与导出 | `shop list`、`catalog product-summary`、`map workbench`、`report mapping` 读取本机资料，部分命令生成文件 |
 | 更新本地资料 | `sync` 保存快照并可能自动归属。登录会保存会话。`catalog rename`、店铺归档和恢复直接改本机记录。`map batch-set` 需要预检后提交 |
 | 平台查询与报表 | 可能访问网络、导出文件或记录本机历史。`order list` 默认先同步订单，可用 `--no-sync` 读取缓存。`report advert-plan` 可用 `--no-snapshot` 关闭本机历史记录 |
